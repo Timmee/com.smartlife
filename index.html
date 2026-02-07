@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartLife — Retirement planning for Canadians focused on the FIRE (Financial Independence, Retire Early) movement. Interactive projections, Monte‑Carlo scenarios, expense & tax insights, and net‑worth tracking to help you plan for early retirement.">
+    <meta name="keywords" content="retirement planning Canada, retirement planner, FIRE, financial independence, early retirement, retirement projections, Monte Carlo, CPP, OAS, RRSP, TFSA, expense tracking, tax insights, net worth tracking">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://smartlifefsi.com/">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="SmartLife — Simple Retirement Planning for Canadians">
+    <meta property="og:description" content="Retirement planning for Canadians with a focus on the FIRE movement: interactive projections, Monte‑Carlo scenarios, tax & expense insights, and net‑worth tracking to plan for early retirement.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://smartlifefsi.com/">
+    <meta property="og:image" content="https://smartlifefsi.com/og-image.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SmartLife — Simple Retirement Planning for Canadians">
+    <meta name="twitter:description" content="Retirement planning for Canadians focused on the FIRE movement — interactive projections, Monte‑Carlo scenarios, tax & expense insights, and net‑worth tracking to plan for early retirement.">
+    <meta name="twitter:image" content="https://smartlifefsi.com/og-image.png">
+
+    <!-- Geo / Region -->
+    <meta name="geo.region" content="CA">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SmartLife","url":"https://smartlifefsi.com/","description":"Retirement planning for Canadians focused on the FIRE movement. Interactive projections, Monte‑Carlo scenarios, tax & expense insights, and net‑worth tracking to help users plan for early retirement."}</script>
+
+    <title>SmartLife - Simple Retirement Planning for Canadians | Join the Beta</title>
+    <!-- Google Analytics (GA4) — load only when a deploy-time meta[name="ga-id"] is set -->
+    <meta name="ga-id" content="">
+    <script>
+      (function() {
+        var meta = document.querySelector('meta[name="ga-id"]');
+        var GA_ID = meta ? meta.content.trim() : '';
+        if (!GA_ID) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);} 
+        window.gtag = window.gtag || gtag;
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #0891b2, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glow-blue { box-shadow: 0 25px 80px rgba(59, 130, 246, 0.15); }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+        .pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-slate-900 antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-slate-900">SmartLife</span>
+                    <span class="ml-2 text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">BETA</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-slate-600 hover:text-slate-900 transition-colors text-sm">Features</a>
+                    <a href="#how-it-works" class="text-slate-600 hover:text-slate-900 transition-colors text-sm">How It Works</a>
+                    <a href="#privacy" class="text-slate-600 hover:text-slate-900 transition-colors text-sm">Your Privacy</a>
+                    <a href="#faq" class="text-slate-600 hover:text-slate-900 transition-colors text-sm">FAQ</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="https://app.smartlifefsi.com" target="_blank" rel="noopener noreferrer" class="text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full font-medium transition-all hover:shadow-lg hover:shadow-blue-500/25">
+                        Join the Beta
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-slate-600 hover:text-slate-900 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-4">
+            <a href="#features" class="block text-slate-600 hover:text-slate-900">Features</a>
+            <a href="#how-it-works" class="block text-slate-600 hover:text-slate-900">How It Works</a>
+            <a href="#privacy" class="block text-slate-600 hover:text-slate-900">Your Privacy</a>
+            <a href="#faq" class="block text-slate-600 hover:text-slate-900">FAQ</a>
+            <div class="pt-4 border-t border-slate-200">
+                <a href="https://app.smartlifefsi.com" target="_blank" rel="noopener noreferrer" class="w-full bg-blue-600 text-white px-4 py-2 rounded-full font-medium inline-block text-center">Join the Beta</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-6 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-1/4 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pulse-glow"></div>
+            <div class="absolute top-40 right-1/4 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl pulse-glow" style="animation-delay: 2s;"></div>
+            <div class="absolute -bottom-20 left-1/2 w-[600px] h-[600px] bg-blue-200/30 rounded-full blur-3xl"></div>
+        </div>
+
+        <!-- Grid Pattern -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.05)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto text-center">
+            <!-- Beta Badge -->
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-full px-4 py-2 mb-8 shadow-lg shadow-blue-500/25">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                </svg>
+                <span class="text-sm font-medium">Now in Beta — Join 500+ Early Adopters</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight text-slate-900">
+                Retirement planning
+                <br>
+                <span class="gradient-text">that makes sense</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Finally see if you're on track for retirement. A simple tool built for Canadians focused on the FIRE movement — offering interactive projections, Monte‑Carlo scenarios, and tax & expense insights, and completely free during our beta.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <a href="https://app.smartlifefsi.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all hover:shadow-xl hover:shadow-blue-500/30 hover:-translate-y-0.5 flex items-center justify-center gap-2 inline-flex">
+                    <span>Get Early Access</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </a>
+                <a href="https://app.smartlifefsi.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto border border-slate-300 hover:border-slate-400 text-slate-700 px-8 py-4 rounded-full font-semibold text-lg transition-all hover:bg-slate-50 flex items-center justify-center gap-2 inline-flex">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    See how it works
+                </a>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500 mb-16">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>100% Free During Beta</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>Private — Stays on Your Computer</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>Private & Local</span>
+                </div>
+            </div>
+
+            <!-- App Preview -->
+            <div class="relative max-w-5xl mx-auto float-animation">
+                <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 pointer-events-none"></div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-2xl glow-blue">
+                    <div class="bg-slate-50 rounded-xl overflow-hidden">
+                        <!-- Browser Chrome -->
+                        <div class="flex items-center gap-2 px-4 py-3 bg-slate-100 border-b border-slate-200">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <div class="flex-1 mx-4">
+                                <div class="bg-white rounded-md px-4 py-1.5 text-sm text-slate-500 max-w-md mx-auto flex items-center justify-center gap-2 border border-slate-200">
+                                    <svg class="w-3 h-3 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    app.smartlifefsi.com
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Content -->
+                        <div class="p-6 space-y-4 bg-white">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <h3 class="font-semibold text-slate-900">Your Retirement Outlook</h3>
+                                    <p class="text-sm text-slate-500">Saved privately on your computer</p>
+                                </div>
+                                <span class="text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full font-medium flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    On Track
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-blue-300 transition-colors">
+                                    <p class="text-sm text-slate-500 mb-1">Target Retirement</p>
+                                    <p class="text-2xl font-bold text-slate-900">Age 62</p>
+                                    <p class="text-sm text-green-600 flex items-center gap-1">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                                        </svg>
+                                        3 years early!
+                                    </p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-blue-300 transition-colors">
+                                    <p class="text-sm text-slate-500 mb-1">Monthly Income</p>
+                                    <p class="text-2xl font-bold text-slate-900">$4,850</p>
+                                    <p class="text-sm text-slate-500 flex items-center gap-1">
+                                        Incl. CPP & OAS
+                                    </p>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 hover:border-blue-300 transition-colors">
+                                    <p class="text-sm text-slate-500 mb-1">Confidence</p>
+                                    <p class="text-2xl font-bold text-slate-900">92%</p>
+                                    <p class="text-sm text-blue-600 flex items-center gap-1">
+                                        High probability
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-sm font-medium text-slate-700">Projected Savings Over Time</span>
+                                    <div class="flex items-center gap-4 text-xs">
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-blue-500 rounded-full"></span> Accumulation</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 bg-green-500 rounded-full"></span> Retirement</span>
+                                    </div>
+                                </div>
+                                <div class="h-32 flex items-end gap-1">
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 18%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 26%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 35%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 48%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 62%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 78%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 92%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t" style="height: 100%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-green-600 to-green-400 rounded-t" style="height: 95%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-green-600 to-green-400 rounded-t" style="height: 85%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-green-600 to-green-400 rounded-t" style="height: 72%;"></div>
+                                    <div class="flex-1 bg-gradient-to-t from-green-600 to-green-400 rounded-t" style="height: 55%;"></div>
+                                </div>
+                                <div class="flex justify-between mt-2 text-xs text-slate-400">
+                                    <span>Today</span>
+                                    <span>Retirement</span>
+                                    <span>Age 90</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Beta Section -->
+    <section class="py-16 px-6 bg-gradient-to-b from-blue-50 to-white border-y border-blue-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-slate-900">Why Join the Beta?</h2>
+            <p class="text-slate-600 mb-10">Be part of building something great — and get rewarded for it.</p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Completely Free</h3>
+                    <p class="text-slate-600 text-sm">Full access to all features during beta. No credit card, no catches.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Shape the Product</h3>
+                    <p class="text-slate-600 text-sm">Your feedback directly influences what we build next. We actually listen!</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Founding Member Perks</h3>
+                    <p class="text-slate-600 text-sm">Lock in special pricing forever when we launch. Early supporters get rewarded.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy-First Section -->
+    <section id="privacy" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-green-50 border border-green-200 rounded-full px-3 py-1 mb-6">
+                        <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-green-700">Private by Design</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-slate-900">Your data stays <span class="gradient-text">on your computer</span></h2>
+                    <p class="text-lg text-slate-600 mb-8">
+                        Everything you enter is saved privately on your own device — like a personal document that never leaves your computer.
+                        We never see it, store it, or have access to it. It's yours completely.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Saved on Your Device</h4>
+                                <p class="text-slate-600 text-sm">Your financial details are stored privately on your computer, not in the cloud. Think of it like a personal file only you can access.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Private & Local Storage</h4>
+                                <p class="text-slate-600 text-sm">Once you've visited SmartLife, you can access your plan anytime — even without an internet connection. Plan on a flight, at the cottage, wherever.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Nothing to Hack</h4>
+                                <p class="text-slate-600 text-sm">Since we don't store your data on our servers, there's nothing for anyone to breach. Your information can't be leaked because we never have it.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Always There When You Return</h4>
+                                <p class="text-slate-600 text-sm">Your plan is saved automatically and loads instantly when you come back. Create as many scenarios as you want — there's no limit.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="bg-slate-900 rounded-2xl p-8 text-white">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Where Your Data Lives</p>
+                                <p class="text-slate-400 text-sm">A simple breakdown</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-slate-800 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium">Your Computer</span>
+                                        <p class="text-slate-400 text-xs">Private to you</p>
+                                    </div>
+                                </div>
+                                <span class="text-green-400 text-sm font-medium flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    Stored here
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-xl opacity-60">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium">Our Servers</span>
+                                        <p class="text-slate-500 text-xs">We don't have your data</p>
+                                    </div>
+                                </div>
+                                <span class="text-slate-500 text-sm flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                    Never sent
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-xl opacity-60">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium">Third Parties</span>
+                                        <p class="text-slate-500 text-xs">No one else</p>
+                                    </div>
+                                </div>
+                                <span class="text-slate-500 text-sm flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                    Never shared
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-green-500/10 border border-green-500/20 rounded-xl">
+                            <p class="text-green-300 text-sm flex items-start gap-2">
+                                <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>Your data works like a private document on your computer. Close the browser, come back tomorrow, next week, or next year — it's all still there, exactly as you left it.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-blue-600 font-medium mb-4 uppercase tracking-wider text-sm">Features</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-slate-900">Simple tools, clear answers</h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">
+                    No confusing jargon or overwhelming dashboards. Just the insights you need to understand your retirement future.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-blue-100 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-slate-900">Clear Retirement Projections</h3>
+                    <p class="text-slate-600 leading-relaxed">Interactive, year-by-year projections and charts that show when you can retire, peak portfolio value, and whether your savings will deplete.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-blue-100 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-slate-900">Monte‑Carlo “What‑If” Scenarios</h3>
+                    <p class="text-slate-600 leading-relaxed">Run hundreds of randomized simulations to show your probability of success and explore different withdrawal, inflation, and time‑horizon assumptions.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-blue-100 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-slate-900">Scenario Manager & Comparison</h3>
+                    <p class="text-slate-600 leading-relaxed">Create, save, and compare multiple scenarios side‑by‑side with clear metrics so you can pick the plan that gives you the most confidence.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-blue-100 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-slate-900">Accounts, Snapshots & Net‑Worth Tracking</h3>
+                    <p class="text-slate-600 leading-relaxed">Add accounts, take point‑in‑time snapshots, and track net worth and account allocation over time to measure progress.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-blue-100 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-slate-900">Expense Tracking & Tax Insights</h3>
+                    <p class="text-slate-600 leading-relaxed">Track recurring expenses with category breakdowns and get Ontario tax/net‑income calculations to inform realistic withdrawal plans (more provinces coming). 💸</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="group bg-white border border-slate-200 hover:border-blue-300 rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-blue-100 border border-blue-200 rounded-xl flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-slate-900">Private, Local‑First Storage & Backup</h3>
+                    <p class="text-slate-600 leading-relaxed">Your data stays on your device using private, local storage with easy export/import and snapshots — nothing is uploaded without your consent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-blue-600 font-medium mb-4 uppercase tracking-wider text-sm">How It Works</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-slate-900">Get started in minutes</h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">
+                    No sign-up forms, no email verification, no waiting. Just open the app and start planning.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 border-2 border-blue-200 rounded-2xl flex items-center justify-center text-blue-600 mx-auto mb-6">
+                        <span class="text-2xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-slate-900">Enter your details</h3>
+                    <p class="text-slate-600">Tell us about your age, income, current savings, and goals. Takes about 5 minutes — no account needed.</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 border-2 border-blue-200 rounded-2xl flex items-center justify-center text-blue-600 mx-auto mb-6">
+                        <span class="text-2xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-slate-900">See your outlook</h3>
+                    <p class="text-slate-600">Get instant projections showing when you can retire, your expected income, and confidence level.</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 border-2 border-blue-200 rounded-2xl flex items-center justify-center text-blue-600 mx-auto mb-6">
+                        <span class="text-2xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-slate-900">Explore & adjust</h3>
+                    <p class="text-slate-600">Play with different scenarios. Your plan is saved automatically on your computer — come back anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Early Adopters -->
+    <section class="py-24 px-6 bg-slate-50">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-blue-600 font-medium mb-4 uppercase tracking-wider text-sm">Early Feedback</p>
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-slate-900">What beta users are saying</h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 text-left">
+                    <div class="flex items-center gap-1 mb-4">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-slate-700 mb-4">"Love that my financial info stays on my own computer — not sitting on some company's servers waiting to be hacked. Finally, a retirement tool that respects privacy. Simple and actually useful!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold text-sm">DH</div>
+                        <div>
+                            <p class="font-medium text-slate-900">Donald H.</p>
+                            <p class="text-slate-500 text-sm">Beta User • Toronto</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 text-left">
+                    <div class="flex items-center gap-1 mb-4">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-slate-700 mb-4">"I used it on the plane to Kelowna with no wifi — worked perfectly! In 10 minutes I had a clear picture of where I stand. Way better than those confusing spreadsheets I was trying to use before."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-400 flex items-center justify-center text-white font-bold text-sm">LG</div>
+                        <div>
+                            <p class="font-medium text-slate-900">Lester G.</p>
+                            <p class="text-slate-500 text-sm">Beta User • Markham</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-blue-600 font-medium mb-4 uppercase tracking-wider text-sm">FAQ</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-slate-900">Common questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <h3 class="font-semibold text-slate-900 mb-2">Is it really free?</h3>
+                    <p class="text-slate-600">Yes! During the beta period, you get full access to all features at no cost. When we officially launch, early beta users will get special founding member pricing locked in forever.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <h3 class="font-semibold text-slate-900 mb-2">Where is my data stored?</h3>
+                    <p class="text-slate-600">Your data is saved privately on your own computer — like a personal document that never leaves your device. We never see it, store it, or have access to it. You own it completely and can delete it anytime.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <h3 class="font-semibold text-slate-900 mb-2">What if I use a different computer or browser?</h3>
+                    <p class="text-slate-600">Since your data is saved on your device, you'll need to use the same browser on the same computer to see your saved plan. You can export and import your plan to move your data between devices while keeping it private.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <h3 class="font-semibold text-slate-900 mb-2">Where is my data stored?</h3>
+                    <p class="text-slate-600">It's saved securely on your browser using local storage so your plan is available when you return. You can export and import your plan to move it between devices while keeping it private.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <h3 class="font-semibold text-slate-900 mb-2">Is this financial advice?</h3>
+                    <p class="text-slate-600">No. SmartLife is a planning and analysis tool to help you understand your retirement picture. It's not a substitute for professional financial advice. For complex situations, we recommend consulting with a qualified advisor.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <h3 class="font-semibold text-slate-900 mb-2">How do I give feedback?</h3>
+                    <p class="text-slate-600">We'd love to hear from you! There's a feedback button right in the app. Beta user feedback directly shapes what we build — we read every message and often ship features based on suggestions within weeks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Early Access CTA Section -->
+    <section id="early-access" class="py-24 px-6 bg-slate-50">
+        <div class="max-w-4xl mx-auto text-center relative">
+            <div class="absolute inset-0 bg-blue-400/10 rounded-3xl blur-3xl"></div>
+            <div class="relative bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl p-12 md:p-16 overflow-hidden">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+
+                <!-- Shimmer Effect -->
+                <div class="absolute inset-0 shimmer pointer-events-none"></div>
+
+                <div class="relative">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur rounded-full px-4 py-2 mb-6">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-sm text-white/90">Beta spots available</span>
+                    </div>
+
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Ready to see your retirement future?</h2>
+                    <p class="text-blue-100 text-lg mb-10 max-w-xl mx-auto">
+                        Join 500+ Canadians already using SmartLife. Free during beta — your data stays private on your computer and you can export/import your plan to move it between devices.
+                    </p>
+
+                    <a href="https://app.smartlifefsi.com" target="_blank" rel="noopener noreferrer" class="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full font-semibold text-lg transition-all hover:shadow-xl inline-flex items-center gap-2">
+                        <span>Get Early Access — It's Free</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+
+                    <div class="flex flex-wrap items-center justify-center gap-6 mt-8 text-sm text-blue-200">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>No credit card</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>No account required</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Private</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold">SmartLife</span>
+                        <span class="ml-2 text-xs font-medium bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full">BETA</span>
+                    </div>
+                    <p class="text-slate-400 mb-12">
+                        Simple, private retirement planning for Canadians. Your data stays on your computer, works offline, and it's free during beta.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
